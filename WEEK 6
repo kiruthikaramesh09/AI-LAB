@@ -1,0 +1,27 @@
+Hill Climbing Algorithm
+def f(x):
+    return -(x - 3) ** 2 + 9
+
+def hill_climbing(start):
+    step = 0.1
+    current = start
+
+    while True:
+        left = current - step
+        right = current + step
+
+        if f(left) > f(current):
+            current = left
+        elif f(right) > f(current):
+            current = right
+        else:
+            break
+
+    return current
+
+start = float(input("Enter starting value: "))
+
+result = hill_climbing(start)
+
+print("Optimal value of x:", result)
+print("Maximum value:", f(result))
