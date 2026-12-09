@@ -1,0 +1,24 @@
+Propositional Logic (Entailment):
+import itertools
+
+def implies(p, q):
+    return not p or q
+
+def check_entailment():
+    for p, q in itertools.product([True, False], repeat=2):
+
+        kb = implies(p, q) and p
+        query = q
+
+        print("P:", p, "Q:", q,
+              "KB:", kb, "Query:", query)
+
+        if kb and not query:
+            return False
+
+    return True
+
+if check_entailment():
+    print("KB entails Query")
+else:
+    print("KB does not entail Query")
