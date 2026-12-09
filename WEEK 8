@@ -1,0 +1,47 @@
+Propositional Logic (Resolution):
+def resolve(c1, c2):
+    result = set()
+
+    for literal in c1:
+        opposite = literal[1:] if literal.startswith("~") else "~" + literal
+
+        if opposite in c2:
+            new_clause = (c1 - {literal}) | (c2 - {opposite})
+            result.add(frozenset(new_clause))
+
+    return result
+
+def resolution(kb):
+    clauses = set(frozenset(c) for c in kb)
+
+    while True:
+        new = set()
+        clause_list = list(clauses)
+
+        for i in range(len(clause_list)):
+            for j in range(i + 1, len(clause_list)):
+                resolvents = resolve(
+                    set(clause_list[i]),
+                    set(clause_list[j])
+                )
+                new.update(resolvents)
+
+        if frozenset() in new:
+            return True
+
+        if new.issubset(clauses):
+            return False
+
+        clauses.update(new)
+
+# KB: P -> Q, P, and not Q
+kb = [
+    {"~P", "Q"},
+    {"P"},
+    {"~Q"}
+]
+
+if resolution(kb):
+    print("Empty clause obtained. Contradiction found.")
+else:
+    print("No contradiction found.")
