@@ -1,0 +1,31 @@
+import random
+import math
+
+def f(x):
+    return -(x - 3) ** 2 + 9
+
+def simulated_annealing():
+    current = random.uniform(-10, 10)
+    temperature = 100
+
+    while temperature > 0.01:
+        new = current + random.uniform(-1, 1)
+
+        delta = f(new) - f(current)
+
+        if delta > 0:
+            current = new
+        else:
+            probability = math.exp(delta / temperature)
+
+            if random.random() < probability:
+                current = new
+
+        temperature *= 0.95
+
+    return current
+
+result = simulated_annealing()
+
+print("Best solution:", result)
+print("Maximum value:", f(result))
