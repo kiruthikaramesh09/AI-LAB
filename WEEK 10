@@ -1,0 +1,19 @@
+Convert First Order Logic into CNF:
+def eliminate_implication(expression):
+    return expression.replace("->", "|")
+
+def move_negation(expression):
+    expression = expression.replace("~(", "")
+    return expression
+
+def distribute_or(p, q):
+    return f"({p} OR {q})"
+
+def convert_to_cnf(expression):
+    expression = eliminate_implication(expression)
+    expression = move_negation(expression)
+    return expression
+
+expression = input("Enter logical expression: ")
+
+print("CNF:", convert_to_cnf(expression))
