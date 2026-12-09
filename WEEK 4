@@ -1,0 +1,30 @@
+Vacuum Cleaner Agent:
+def vacuum_cleaner(room):
+    location = 'A'
+
+    while True:
+        print("Current location:", location)
+        print("Room status:", room)
+
+        if room[location] == "Dirty":
+            print("Action: Suck")
+            room[location] = "Clean"
+
+        elif location == 'A':
+            print("Action: Move Right")
+            location = 'B'
+
+        elif location == 'B':
+            print("Action: Move Left")
+            location = 'A'
+
+        if all(status == "Clean" for status in room.values()):
+            print("All rooms are clean!")
+            break
+
+room = {
+    'A': 'Dirty',
+    'B': 'Dirty'
+}
+
+vacuum_cleaner(room)
