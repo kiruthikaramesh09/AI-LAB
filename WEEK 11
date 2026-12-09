@@ -1,0 +1,35 @@
+First Order Logic (Forward Chaining):
+facts = [
+    ("Parent", "John", "Mary"),
+    ("Parent", "Mary", "Sam")
+]
+
+def forward_chaining(facts):
+    new_facts = []
+
+    for f1 in facts:
+        for f2 in facts:
+
+            if f1[2] == f2[1]:
+
+                fact = ("Grandparent", f1[1], f2[2])
+
+                if fact not in facts and fact not in new_facts:
+                    new_facts.append(fact)
+
+    facts.extend(new_facts)
+
+    return facts
+
+result = forward_chaining(facts)
+
+print("Knowledge Base:")
+for fact in result:
+    print(fact)
+
+query = ("Grandparent", "John", "Sam")
+
+if query in result:
+    print("Query proved!")
+else:
+    print("Query not proved!")
